@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Mechanical engineering portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="nav">
+    <a class="brand" id="brand" href="index.html"></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a id="nav-resume" href="#" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow" id="location"></p>
+        <h1 id="headline"></h1>
+        <p class="lead" id="intro"></p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" id="hero-resume" href="#" target="_blank" rel="noopener">Download resume</a>
+        </div>
+      </div>
+      <div class="hero-photo" id="hero-photo"></div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <div class="about-cols">
+        <div>
+          <h3>Education</h3>
+          <ul class="plain" id="education"></ul>
+          <h3>Certifications</h3>
+          <ul class="plain" id="certs"></ul>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <div id="skills"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact"></footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
