@@ -1,5 +1,14 @@
 # Site update log
 
+## site-update-10 (2026-12-10)
+- Cycloidal actuator: torque test video embedded from YouTube (ID au-p88gxFvg), player sized to the video's exact shape (1080 / 1208)
+- Cycloidal actuator: endurance test video embedded from YouTube (ID bUauHHagNB8, portrait)
+- Removed placeholder videos from the actuator page
+- YouTube embeds now size to the video's shape (shape: "portrait", "square", landscape, or an exact "width / height"), so there are no black bars
+- Uploaded MP4 videos also show whole at their own shape
+- Videos are listed one per row, top to bottom, like the photos
+Files: js/content.js, js/main.js, css/style.css
+
 ## site-update-9 (2026-12-09)
 - Removed the CAD section (3D viewer and CAD downloads) and the Code section (code viewer) from project pages
 - New "Links" section on project pages for GitHub / other platforms holding CAD and code

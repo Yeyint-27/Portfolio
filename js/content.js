@@ -96,12 +96,10 @@ const PROJECTS = [
     ],
 
     videos: [
+      // type "file": an MP4 in this project's videos folder (under ~20 MB)
       // type "youtube": src is the video ID from the YouTube link (the part after v=)
-      { type: "youtube", src: "[YOUTUBE_VIDEO_ID]", title: "Full test run" },
-      // type "file": an MP4 in the project's videos folder (keep each under ~10 MB)
-      { type: "file", src: "projects/cycloidal-actuator/videos/assembly.mp4", poster: "projects/cycloidal-actuator/img/assembly-thumb.webp", title: "Assembly timelapse" },
-      { type: "file", src: "projects/cycloidal-actuator/videos/backlash-test.mp4", poster: "", title: "Backlash test with dial indicator" },
-      { type: "file", src: "projects/cycloidal-actuator/videos/failure.mp4", poster: "", title: "V1 failure" },
+      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test: the output arm presses on a kitchen scale, peaking around 3,970 g" },
+      { type: "youtube", src: "bUauHHagNB8", shape: "portrait", title: "Endurance test" },
     ],
 
     results: {

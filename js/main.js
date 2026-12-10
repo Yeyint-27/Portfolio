@@ -203,16 +203,21 @@
       let player;
       if (v.type === "youtube") {
         const placeholderId = !v.src || v.src.startsWith("[");
+        // shape: "portrait" for phone-held video, "landscape" (default) for wide video
+        // shape: "portrait" (9:16), "square", landscape (default), or an exact "width / height" like "1080 / 1208"
+        const ar = /\d\s*\/\s*\d/.test(v.shape || "") ? v.shape : v.shape === "portrait" ? "9 / 16" : v.shape === "square" ? "1 / 1" : "16 / 9";
+        const [aw, ah] = ar.split("/").map(Number);
+        const sizeStyle = "--ar:" + ar + ";width:min(100%, calc(80vh * " + (aw / ah).toFixed(4) + "))";
         player = placeholderId
-          ? el("div", { class: "media placeholder ratio" }, [el("span", { text: "Add YouTube video ID" })])
-          : el("div", { class: "media ratio" }, [el("iframe", {
+          ? el("div", { class: "media placeholder yt", style: sizeStyle }, [el("span", { text: "Add YouTube video ID" })])
+          : el("div", { class: "media yt", style: sizeStyle }, [el("iframe", {
               src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.src),
               title: v.title || "Video", loading: "lazy", allowfullscreen: true,
               allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture",
             })]);
       } else {
         const video = el("video", { src: v.src, poster: v.poster || null, controls: true, preload: "metadata", playsinline: true });
-        player = el("div", { class: "media ratio" }, [video]);
+        player = el("div", { class: "media vid-natural" }, [video]);
         video.addEventListener("error", () => {
           player.innerHTML = "";
           player.classList.add("placeholder");
@@ -221,8 +226,7 @@
       }
       return el("figure", { class: "video" }, [player, el("figcaption", { text: v.title || "" })]);
     });
-    const [first, ...rest] = items;
-    return [first, rest.length ? el("div", { class: "grid two" }, rest) : null];
+    return [el("div", { class: "video-stack" }, items)]; // one per row, top to bottom, like the photos
   }
 
   // Design figures: one large framed photo per row, top to bottom in chronological order
