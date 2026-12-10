@@ -11,9 +11,9 @@ const SITE = {
   intro:
     "Mechanical engineering student at De Anza College, transferring to San José State University in Fall 2027. I focus on automation, manufacturing and integrated systems, and I like taking designs from CAD to tested hardware.",
   location: "San Jose, CA",
-  email: "[your.email@example.com]",
+  email: "zay.yy.thaw@gmail.com",
   linkedin: "https://www.linkedin.com/in/[your-handle]",
-  github: "https://github.com/[your-handle]",
+  github: "https://github.com/Yeyint-27",
   resume: "assets/resume.pdf",
   photo: "assets/img/headshot.webp",
 

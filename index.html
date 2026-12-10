@@ -15,7 +15,11 @@
     <nav>
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a id="nav-resume" href="#" target="_blank" rel="noopener">Resume</a>
+      <span class="nav-sep"></span>
+      <a id="nav-email" href="#">Email</a>
+      <a id="nav-linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="nav-github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a id="nav-resume" class="nav-cta" href="#">Resume</a>
     </nav>
   </header>
 
@@ -25,10 +29,6 @@
         <p class="eyebrow" id="location"></p>
         <h1 id="headline"></h1>
         <p class="lead" id="intro"></p>
-        <div class="btns">
-          <a class="btn primary" href="#projects">View projects</a>
-          <a class="btn" id="hero-resume" href="#" target="_blank" rel="noopener">Download resume</a>
-        </div>
       </div>
       <div class="hero-photo" id="hero-photo"></div>
     </section>
@@ -54,6 +54,18 @@
       </div>
     </section>
   </main>
+
+  <dialog id="resume-dialog" class="resume-dialog" aria-label="Resume">
+    <div class="resume-bar">
+      <strong>Resume</strong>
+      <div class="resume-actions">
+        <a class="btn" id="resume-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="btn primary" id="resume-download" href="#" download>Download PDF</a>
+        <button class="btn" id="resume-close" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <div class="resume-view" id="resume-view"></div>
+  </dialog>
 
   <footer class="footer" id="contact"></footer>
 

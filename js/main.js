@@ -55,10 +55,46 @@
   }
 
   // ---------- shared header/footer ----------
+  // Resume: clicking any resume link opens a viewer with download + new-tab options
+  function resumeViewer() {
+    const dlg = $("resume-dialog");
+    if (!dlg || !SITE.resume) return;
+    $("resume-download").href = SITE.resume;
+    $("resume-open").href = SITE.resume;
+    const view = $("resume-view");
+    let loaded = false;
+    function open(e) {
+      if (e) e.preventDefault();
+      if (!dlg.showModal) { window.open(SITE.resume, "_blank"); return; }
+      if (!loaded) {
+        loaded = true;
+        fetch(SITE.resume, { method: "HEAD" }).then((r) => {
+          if (!r.ok) throw 0;
+          view.appendChild(el("object", { data: SITE.resume + "#view=FitH", type: "application/pdf" }, [
+            el("p", { class: "muted small", style: "padding:20px" }, ["Your browser can't preview PDFs here. Use Download or Open in new tab."]),
+          ]));
+        }).catch(() => {
+          view.classList.add("placeholder");
+          view.textContent = "Add your resume PDF at: " + SITE.resume;
+        });
+      }
+      dlg.showModal();
+    }
+    const nav = $("nav-resume");
+    if (nav) nav.addEventListener("click", open);
+    document.addEventListener("click", (e) => { const a = e.target.closest("[data-resume]"); if (a) open(e); });
+    $("resume-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
   function common() {
     $("brand").textContent = SITE.shortName || SITE.name;
-    const r = $("nav-resume");
-    if (r) r.href = SITE.resume;
+    const setLink = (id, href) => { const a = $(id); if (!a) return; if (href && !href.includes("[")) a.href = href; else a.remove(); };
+    setLink("nav-email", SITE.email ? "mailto:" + SITE.email : "");
+    setLink("nav-linkedin", SITE.linkedin);
+    setLink("nav-github", SITE.github);
+    setLink("nav-resume", SITE.resume);
+    resumeViewer();
     const f = $("contact");
     if (f) {
       f.appendChild(el("div", { class: "wrap footer-inner" }, [
@@ -67,7 +103,7 @@
           el("a", { href: "mailto:" + SITE.email, text: "Email" }),
           SITE.linkedin ? el("a", { href: SITE.linkedin, target: "_blank", rel: "noopener", text: "LinkedIn" }) : null,
           SITE.github ? el("a", { href: SITE.github, target: "_blank", rel: "noopener", text: "GitHub" }) : null,
-          el("a", { href: SITE.resume, target: "_blank", rel: "noopener", text: "Resume" }),
+          el("a", { href: SITE.resume, "data-resume": "", text: "Resume" }),
         ]),
       ]));
     }
@@ -79,7 +115,6 @@
     $("location").textContent = SITE.location;
     $("headline").textContent = SITE.headline;
     $("intro").textContent = SITE.intro;
-    $("hero-resume").href = SITE.resume;
     $("hero-photo").appendChild(img(SITE.photo, SITE.name, "round"));
 
     const forKey = new URLSearchParams(location.search).get("for");
