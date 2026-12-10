@@ -1,5 +1,11 @@
 # Site update log
 
+## site-update-8 (2026-12-09)
+- New intro headline: "Hi, I'm Zay, a mechanical engineering student."
+- New intro paragraph (De Anza → SJSU Fall 2027; mechanical systems, automation, manufacturing)
+- Headshot photo added (assets/img/headshot.png)
+Files: js/content.js, assets/img/headshot.png (zip includes every file changed since the original template)
+
 ## site-update-7 (2026-12-09)
 - LinkedIn link set to https://www.linkedin.com/in/zay-thaw/
 Files: js/content.js (zip includes every file changed since the original template)

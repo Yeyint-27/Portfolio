@@ -7,9 +7,9 @@
 const SITE = {
   name: "Zay Ye Yint Thaw",
   shortName: "Zay Thaw",
-  headline: "Mechanical engineer building actuators, robots and automated systems",
+  headline: "Hi, I'm Zay, a mechanical engineering student.",
   intro:
-    "Mechanical engineering student at De Anza College, transferring to San José State University in Fall 2027. I focus on automation, manufacturing and integrated systems, and I like taking designs from CAD to tested hardware.",
+    "I'm studying at De Anza College and transferring to San José State University in Fall 2027. I focus on mechanical systems, automation and manufacturing. Scroll down to see the projects I've had the most fun building, and thanks for stopping by.",
   location: "San Jose, CA",
   email: "zay.yy.thaw@gmail.com",
   linkedin: "https://www.linkedin.com/in/zay-thaw/",
