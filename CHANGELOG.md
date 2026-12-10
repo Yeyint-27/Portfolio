@@ -1,5 +1,9 @@
 # Site update log
 
+## site-update-7 (2026-12-09)
+- LinkedIn link set to https://www.linkedin.com/in/zay-thaw/
+Files: js/content.js (zip includes every file changed since the original template)
+
 ## site-update-6 (2026-12-09)
 - Top bar shows the email address (zay.yy.thaw@gmail.com) instead of "Email"
 - LinkedIn link always shown in the top bar (paste your profile URL in js/content.js)
