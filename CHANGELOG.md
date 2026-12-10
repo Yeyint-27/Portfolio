@@ -1,12 +1,26 @@
 # Site update log
 
+## site-update-11 (2026-12-10)
+- Project pages restructured: Overview (one continuous write-up) → Data → Photos → Videos → Documents (PDFs) → Outcomes → Links
+- Removed: tags under the title, "Problem and constraints", Design decision boxes, Results table, Lessons learned
+- New "Data" bullet list (label: value, no divider lines) and "Outcomes" section in content.js for every project
+- PDFs in Documents open in the on-page viewer with Download
+- Tighter spacing between section headings
+- Photos grouped into sections (CAD model, Analysis, Physical assembly, Electronics ...) stacked in chronological order; each section's photos sit in a neat stack in order (01 in front, the rest lined up behind); clicking spreads them into a horizontal scrollable row (arrows, swipe, "Stack photos" to close); empty sections hidden
+- Small headline above each photo; captions under photos removed
+- Videos use the same neat stack: thumbnails in order (01 in front), click spreads them into a row of players; "Stack videos" closes and stops playback
+- Cycloidal actuator: parts layout moved into Physical assembly (as its first photo); Parts section removed
+- Cycloidal actuator: CAD model section added (full assembly, exploded view, cross section)
+- Cycloidal actuator data started (torque test reading, motor/driver, manufacturing)
+Files: js/content.js, js/main.js, css/style.css
+
 ## site-update-10 (2026-12-10)
 - Cycloidal actuator: torque test video embedded from YouTube (ID au-p88gxFvg), player sized to the video's exact shape (1080 / 1208)
 - Cycloidal actuator: endurance test video embedded from YouTube (ID bUauHHagNB8, portrait)
 - Removed placeholder videos from the actuator page
 - YouTube embeds now size to the video's shape (shape: "portrait", "square", landscape, or an exact "width / height"), so there are no black bars
 - Uploaded MP4 videos also show whole at their own shape
-- Videos are listed one per row, top to bottom, like the photos
+- Videos use the same neat stack as the photos: thumbnails in order (01 in front), click spreads them into a row of players; "Stack videos" closes and stops playback
 Files: js/content.js, js/main.js, css/style.css
 
 ## site-update-9 (2026-12-09)

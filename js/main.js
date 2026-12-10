@@ -229,6 +229,125 @@
     return [el("div", { class: "video-stack" }, items)]; // one per row, top to bottom, like the photos
   }
 
+  // Photo groups (CAD model, analysis, physical assembly ...), stacked in chronological order.
+  // Closed: a neat stack in order (photo 01 in front, 02, 03 ... lined up behind it).
+  // Click: the stack spreads into a scrollable row.
+  function photoGroups(groups) {
+    const lb = $("lightbox");
+    const enlarge = (f) => {
+      if (!lb || !lb.showModal) return;
+      lb.querySelector("img").src = f.src;
+      lb.querySelector("p").textContent = [f.title, f.caption].filter(Boolean).join(" · ");
+      lb.showModal();
+    };
+    const nn = (i) => String(i + 1).padStart(2, "0");
+    return el("div", { class: "photo-groups" }, groups.filter((g) => has(g.photos)).map((g, gi) => {
+      const n = g.photos.length;
+      const head = el("div", { class: "group-head" }, [
+        el("span", { class: "group-no", text: nn(gi) }),
+        el("h3", { text: g.title }),
+        el("span", { class: "group-count", text: n + (n === 1 ? " photo" : " photos") }),
+      ]);
+
+      // neat stack: front card = photo 01, the next photos line up behind it in order
+      const shown = g.photos.slice(0, 4);
+      const deck = el("button", { class: "deck", "aria-label": "Open " + g.title + " photos", style: "--n:" + shown.length },
+        shown.map((f, i) => el("span", { class: "deck-card", style: "--i:" + i + ";z-index:" + (10 - i) }, [img(f.src, f.title)]))
+          .concat([el("span", { class: "deck-hint" }, [
+            el("span", { class: "group-no", text: "01" }), (g.photos[0].title || ""),
+            el("span", { class: "deck-more" }, [n > 1 ? "View all " + n : "Enlarge", el("span", { class: "chev", text: "→" })]),
+          ])]));
+
+      // scrollable row, in the same order
+      const track = el("div", { class: "strip-track" }, g.photos.map((f, i) => {
+        const m = img(f.src, f.title || f.caption);
+        m.addEventListener("click", () => { if (!m.classList.contains("placeholder")) enlarge(f); });
+        return el("figure", { class: "strip-item", style: "--d:" + i * 70 + "ms" }, [
+          el("p", { class: "strip-title" }, [el("span", { class: "group-no", text: nn(i) }), f.title || ""]),
+          m,
+        ]);
+      }));
+      const prev = el("button", { class: "strip-nav", "aria-label": "Previous photo", text: "←" });
+      const next = el("button", { class: "strip-nav", "aria-label": "Next photo", text: "→" });
+      const close = el("button", { class: "strip-close", text: "Stack photos" });
+      const step = () => {
+        const it = track.querySelector(".strip-item");
+        return it ? it.offsetWidth + 22 : track.clientWidth * 0.8;
+      };
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      const strip = el("div", { class: "strip" }, [track, el("div", { class: "strip-bar" }, [prev, next, close])]);
+
+      const box = el("div", { class: "photo-group reveal-up" + (n === 1 ? " single" : "") }, [head, g.note ? el("p", { class: "group-note", text: g.note }) : null, deck, strip]);
+      deck.addEventListener("click", () => {
+        if (n === 1) { enlarge(g.photos[0]); return; }
+        box.classList.add("open");
+        track.scrollLeft = 0;
+      });
+      close.addEventListener("click", () => {
+        box.classList.remove("open");
+        head.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return box;
+    }));
+  }
+
+  // Videos as the same neat stack: thumbnails in order, click spreads them into a row of players
+  function videoStack(list) {
+    const nn = (i) => String(i + 1).padStart(2, "0");
+    const isYT = (v) => v.type === "youtube" && v.src && !v.src.startsWith("[");
+    const ratio = (v) => {
+      const s = v.shape || "";
+      if (/\d\s*\/\s*\d/.test(s)) { const [a, b] = s.split("/").map(Number); return a / b; }
+      return s === "portrait" ? 9 / 16 : s === "square" ? 1 : 16 / 9;
+    };
+    const thumb = (v) => {
+      const src = isYT(v) ? "https://i.ytimg.com/vi/" + encodeURIComponent(v.src) + "/hqdefault.jpg" : (v.poster || "");
+      const box = el("span", { class: "vthumb" }, [src ? el("img", { src: src, alt: v.title || "Video", loading: "lazy" }) : null, el("span", { class: "play", text: "▶" })]);
+      return box;
+    };
+    const player = (v) => {
+      const r = ratio(v);
+      const style = "aspect-ratio:" + r + ";height:min(58vh, 520px);max-width:min(80vw, 900px)";
+      if (isYT(v)) return el("div", { class: "vplayer", style: style }, [el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.src) + "?rel=0",
+        title: v.title || "Video", loading: "lazy", allowfullscreen: true,
+        allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture",
+      })]);
+      if (v.type === "file") return el("div", { class: "vplayer", style: style }, [el("video", { src: v.src, poster: v.poster || null, controls: true, preload: "metadata", playsinline: true })]);
+      return el("div", { class: "vplayer placeholder", style: style }, [el("span", { text: "Add YouTube video ID" })]);
+    };
+    const n = list.length;
+    const shown = list.slice(0, 4);
+    const deck = el("button", { class: "deck vdeck", "aria-label": "Open videos", style: "--n:" + shown.length },
+      shown.map((v, i) => el("span", { class: "deck-card", style: "--i:" + i + ";z-index:" + (10 - i) }, [thumb(v)]))
+        .concat([el("span", { class: "deck-hint" }, [
+          el("span", { class: "group-no", text: "01" }), list[0].title || "",
+          el("span", { class: "deck-more" }, [n > 1 ? "Watch all " + n : "Play", el("span", { class: "chev", text: "→" })]),
+        ])]));
+    const track = el("div", { class: "strip-track" }, list.map((v, i) => el("figure", { class: "strip-item", style: "--d:" + i * 70 + "ms" }, [
+      el("p", { class: "strip-title" }, [el("span", { class: "group-no", text: nn(i) }), v.title || ""]),
+      player(v),
+    ])));
+    const prev = el("button", { class: "strip-nav", "aria-label": "Previous video", text: "←" });
+    const next = el("button", { class: "strip-nav", "aria-label": "Next video", text: "→" });
+    const close = el("button", { class: "strip-close", text: "Stack videos" });
+    const step = () => { const it = track.querySelector(".strip-item"); return it ? it.offsetWidth + 22 : track.clientWidth * 0.8; };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    const strip = el("div", { class: "strip" }, [track, el("div", { class: "strip-bar" }, n > 1 ? [prev, next, close] : [close])]);
+    const head = el("div", { class: "group-head" }, [el("span", { class: "group-count", text: n + (n === 1 ? " video" : " videos") })]);
+    const box = el("div", { class: "photo-group reveal-up" + (n === 1 ? " single" : "") }, [head, deck, strip]);
+    deck.addEventListener("click", () => { box.classList.add("open"); track.scrollLeft = 0; });
+    close.addEventListener("click", () => {
+      box.classList.remove("open");
+      track.querySelectorAll("iframe").forEach((f) => { f.src = f.src; }); // stop playback
+      track.querySelectorAll("video").forEach((v) => v.pause());
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return el("div", { class: "photo-groups" }, [box]);
+  }
+
   // Design figures: one large framed photo per row, top to bottom in chronological order
   function figures(list) {
     const lb = $("lightbox");
@@ -243,14 +362,11 @@
         lb.showModal();
       });
       return el("figure", { class: "shot reveal-up" }, [
-        m,
-        el("figcaption", {}, [
-          el("span", { class: "shot-no", text: String(i + 1).padStart(2, "0") + " / " + total }),
-          el("span", { class: "shot-text" }, [
-            f.title ? el("strong", { text: f.title }) : null,
-            f.caption ? el("span", { text: f.caption }) : null,
-          ]),
+        el("p", { class: "shot-head" }, [
+          el("span", { class: "shot-no", text: String(i + 1).padStart(2, "0") }),
+          f.title || f.caption || "",
         ]),
+        m,
       ]);
     }));
   }
@@ -304,39 +420,41 @@
       el("a", { class: "muted small back", href: "index.html#projects", text: "← All projects" }),
       el("div", { class: "card-top" }, [el("h1", { text: p.title }), statusBadge(p.status)]),
       el("p", { class: "muted", text: [p.role, p.dates].filter(Boolean).join(" · ") }),
-      el("div", { class: "tags" }, (p.tags || []).map((t) => el("span", { class: "tag", text: t }))),
     ]));
 
     blocks.push(hero(p));
 
+    const paras = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((t) => el("p", { text: t }));
 
+    // 1. Overview: one continuous write-up (a string, or a list of paragraphs)
+    if (has(p.overview)) blocks.push(section("Overview", paras(p.overview), "overview"));
 
+    // 2. Key data: a short list of numbers or facts
+    if (has(p.data)) blocks.push(section("Data", [el("ul", { class: "data-bullets" }, p.data.map((d) =>
+      el("li", {}, [el("span", { class: "data-label", text: d.label + ": " }), d.value])))], "data"));
 
-    if (p.overview || has(p.constraints)) {
-      blocks.push(section("Overview", [
-        p.overview ? el("p", { text: p.overview }) : null,
-        has(p.constraints) ? el("h3", { text: "Problem and constraints" }) : null,
-        has(p.constraints) ? el("ul", {}, p.constraints.map((c) => el("li", { text: c }))) : null,
-      ], "overview"));
-    }
+    // 3. Photos, top to bottom in chronological order
+    if (has(p.photoGroups)) blocks.push(section("Photos", [photoGroups(p.photoGroups)], "photos"));
+    else if (has(p.figures)) blocks.push(section("Photos", [figures(p.figures)], "photos"));
 
-    if (has(p.decisions) || has(p.figures)) {
-      blocks.push(section("Design", [
-        ...(p.decisions || []).map((d) => el("div", { class: "decision" }, [el("p", { class: "q", text: d.q }), el("p", { text: d.a })])),
-        has(p.figures) ? figures(p.figures) : null,
-      ], "design"));
-    }
+    // 4. Videos
+    if (has(p.videos)) blocks.push(section("Videos", [videoStack(p.videos)], "videos"));
 
-    if (has(p.videos)) blocks.push(section("Videos", videoBlock(p.videos), "videos"));
-    if (p.results && has(p.results.rows)) blocks.push(section("Results", results(p.results), "results"));
-    if (p.drawings) blocks.push(section("Drawings", pdfViewer(p.drawings), "drawings"));
-    if (has(p.documents)) blocks.push(section("Documents", [el("div", { class: "files" }, p.documents.map((d) => {
-      const isPdf = /\.pdf$/i.test(d.path);
-      return fileRow(d.name, d.detail, d.path, isPdf ? "PDF" : "FILE", !isPdf);
+    // 5. PDF files (drawings, reports): open in the viewer with Download
+    const pdfs = (p.drawings ? [{ name: "Drawing set", path: p.drawings }] : []).concat(p.documents || []);
+    if (has(pdfs)) blocks.push(section("Documents", [el("div", { class: "files" }, pdfs.map((d) => {
+      const row = fileRow(d.name, d.detail || "PDF", d.path, "PDF", false);
+      row.setAttribute("data-doc", d.path);
+      row.setAttribute("data-title", d.name);
+      return row;
     }))], "documents"));
+
+    // 6. Conclusion
+    if (has(p.conclusion)) blocks.push(section("Outcomes", paras(p.conclusion), "conclusion"));
+
+    // 7. Links (GitHub etc.)
     if (has(p.links)) blocks.push(section("Links", [el("div", { class: "files" }, p.links.map((l) =>
       fileRow(l.name, l.detail || l.url.replace(/^https?:\/\//, ""), l.url, "LINK", false)))], "links"));
-    if (has(p.lessons)) blocks.push(section("Lessons learned", [el("ul", {}, p.lessons.map((l) => el("li", { text: l })))], "lessons"));
 
     // previous / next project
     const list = activeProjects();

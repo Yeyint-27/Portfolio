@@ -65,67 +65,58 @@ const PROJECTS = [
     cover: "projects/cycloidal-actuator/img/cover.webp",
     hero: { type: "image", src: "projects/cycloidal-actuator/img/cover.webp" },
 
-    stats: [
+    // One continuous write-up. Use a list of strings for several paragraphs.
+    overview: [
+      "[What it is and why you built it. Example: A compact single-stage cycloidal reducer for robot arm joints, built to get low backlash and high torque from a NEMA 17 stepper.]",
+      "[How you designed it: CAD, key choices like pin count and eccentricity, printed parts and purchased hardware.]",
+      "[How you built and tested it: assembly, the torque and endurance tests, what you found and changed.]",
+    ],
+
+    // A few key numbers or facts (label + value)
+    data: [
+      { label: "Torque test peak reading", value: "≈ 3,970 g on the scale" },
       { label: "Reduction ratio", value: "[XX : 1]" },
-      { label: "Peak torque", value: "[XX N·m]" },
-      { label: "Backlash", value: "[X.X°]" },
-      { label: "Mass", value: "[XXX g]" },
+      { label: "Motor", value: "NEMA 17 stepper, TMC2209 driver, ESP32" },
+      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, brass inserts" },
     ],
 
-    overview:
-      "[2–3 sentences: what it is, why you built it, and what you did. Example: A single-stage cycloidal reducer designed to replace off-the-shelf planetary gearboxes that had too much backlash for precise arm positioning.]",
-
-    constraints: [
-      "[Backlash target, e.g. under 0.5°]",
-      "[Torque target from your motor]",
-      "[Size and cost limits]",
-      "[Manufacturing limit, e.g. printable on a hobby FDM printer]",
-    ],
-
-    decisions: [
-      { q: "Why cycloidal instead of planetary?", a: "[Your reasoning: ratio per stage, backlash, load sharing across lobes.]" },
-      { q: "[Another decision you made]", a: "[What the analysis or testing showed, and what you changed.]" },
-    ],
-
-    figures: [
-      // In chronological order, top to bottom. title = short name, caption = one line of detail.
-      { src: "projects/cycloidal-actuator/img/01-parts.webp", title: "Parts layout", caption: "Printed housing with pin ring, two cycloid discs, output plate, steel dowel pins, main bearing and NEMA 17 motor before assembly." },
-      { src: "projects/cycloidal-actuator/img/02-internals.webp", title: "Cycloid stage", caption: "Cycloid disc seated inside the ring of steel pins, with the output pins through the disc and the eccentric cam at the center." },
-      { src: "projects/cycloidal-actuator/img/03-output-face.webp", title: "Assembled output", caption: "Closed actuator: output face on the main bearing, with brass threaded inserts for mounting." },
-      { src: "projects/cycloidal-actuator/img/04-electronics.webp", title: "Control electronics", caption: "Test setup: ESP32 dev board driving a TMC2209 stepper driver on a breadboard." },
+    // Photo sections, stacked in chronological order. Each shows its first photo;
+    // "View all" expands the rest. Sections with no photos are hidden.
+    photoGroups: [
+      { title: "CAD model", photos: [
+        { src: "projects/cycloidal-actuator/img/cad-assembly.webp", title: "Full assembly", caption: "SolidWorks model of the actuator on its NEMA 17 motor." },
+        { src: "projects/cycloidal-actuator/img/cad-exploded.webp", title: "Exploded view", caption: "Output bearing, housing, output hub, output pins, two cycloid discs, eccentric cam, pin ring and motor mount." },
+        { src: "projects/cycloidal-actuator/img/cad-section.webp", title: "Cross section", caption: "Section through the assembly showing the output hub, cycloid discs, eccentric cam and pin ring." },
+      ] },
+      { title: "Analysis", photos: [
+        // { src: "projects/cycloidal-actuator/img/fea-disc.webp", title: "ANSYS stress on the cycloid disc" },
+      ] },
+      { title: "Physical assembly", photos: [
+        { src: "projects/cycloidal-actuator/img/01-parts.webp", title: "Parts layout", caption: "Printed housing with pin ring, two cycloid discs, output plate, steel dowel pins, main bearing and NEMA 17 motor before assembly." },
+        { src: "projects/cycloidal-actuator/img/02-internals.webp", title: "Cycloid stage", caption: "Cycloid disc seated inside the ring of steel pins, with the output pins through the disc and the eccentric cam at the center." },
+        { src: "projects/cycloidal-actuator/img/03-output-face.webp", title: "Assembled output", caption: "Output face on the main bearing, with brass threaded inserts for mounting." },
+        { src: "projects/cycloidal-actuator/img/cover.webp", title: "Finished actuator", caption: "Closed actuator mounted on the NEMA 17 motor." },
+      ] },
+      { title: "Electronics", photos: [
+        { src: "projects/cycloidal-actuator/img/04-electronics.webp", title: "Control electronics", caption: "ESP32 dev board driving a TMC2209 stepper driver on a breadboard." },
+      ] },
     ],
 
     videos: [
       // type "file": an MP4 in this project's videos folder (under ~20 MB)
       // type "youtube": src is the video ID from the YouTube link (the part after v=)
-      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test: the output arm presses on a kitchen scale, peaking around 3,970 g" },
+      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test · peak ≈ 3,970 g on the scale" },
       { type: "youtube", src: "bUauHHagNB8", shape: "portrait", title: "Endurance test" },
     ],
-
-    results: {
-      rows: [
-        // [metric, target, measured, "pass" | "close" | "miss"]
-        ["Backlash", "[target]", "[measured]", "pass"],
-        ["Peak torque", "[target]", "[measured]", "pass"],
-        ["Efficiency", "[target]", "[measured]", "close"],
-      ],
-      note: "[Explain any missed target and what you would change.]",
-    },
-
-
 
     drawings: "", // later: "projects/cycloidal-actuator/docs/drawings.pdf" (shown in a PDF viewer)
 
     documents: [], // later: { name: "Design report", path: "projects/cycloidal-actuator/docs/design-report.pdf", detail: "PDF" }
+    conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
     links: [
       { name: "GitHub repository", url: "https://github.com/Yeyint-27/3d-printed-Cycloidal-Drive-Actuator-23-1", detail: "CAD files and code" },
     ],
 
-    lessons: [
-      "[A specific thing you learned]",
-      "[Something that mattered more than you expected]",
-      "[What the next version will change]",
-    ],
   },
 
   {
@@ -138,25 +129,17 @@ const PROJECTS = [
     tags: ["SolidWorks", "Kinematics", "Leadership"],
     cover: "projects/q-rot/img/cover.webp",
     hero: { type: "image", src: "projects/q-rot/img/cover.webp" },
-    stats: [
-      { label: "Degrees of freedom", value: "[X]" },
-      { label: "Reach", value: "[XXX mm]" },
-      { label: "Payload", value: "[X kg]" },
-      { label: "Team", value: "4" },
-    ],
     overview:
       "[What Q-rot is and its goal. Mention that you lead the project and do all mechanical design, while three teammates help with assembly.]",
-    constraints: ["[Constraint]", "[Constraint]"],
-    decisions: [{ q: "[Design question]", a: "[Your answer]" }],
-    figures: [{ src: "projects/q-rot/img/render.webp", caption: "Fig 1. Current CAD render" }],
+    data: [], // e.g. { label: "Reach", value: "450 mm" }
+    figures: [{ src: "projects/q-rot/img/render.webp", title: "Current CAD render", caption: "" }],
     videos: [],
-    results: null,
     drawings: "",
     documents: [],
+    conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
     links: [
-      // { name: "GitHub repository", url: "https://github.com/Yeyint-27/ ...", detail: "CAD files and code" },
+      // { name: "GitHub repository", url: "https://github.com/Yeyint-27/...", detail: "CAD files and code" },
     ],
-    lessons: ["[Leadership or design lesson so far]"],
   },
 
   {
@@ -169,22 +152,16 @@ const PROJECTS = [
     tags: ["Fabrication", "Teamwork", "Testing"],
     cover: "projects/combat-robot/img/cover.webp",
     hero: { type: "image", src: "projects/combat-robot/img/cover.webp" },
-    stats: [
-      { label: "Weight class", value: "[X lb]" },
-      { label: "Result", value: "[placement]" },
-    ],
     overview: "[What the robot did, and exactly which parts you designed or built.]",
-    constraints: ["[Weight limit]", "[Rules or budget]"],
-    decisions: [],
+    data: [], // e.g. { label: "Weight class", value: "3 lb" }
     figures: [],
-    videos: [{ type: "youtube", src: "[YOUTUBE_VIDEO_ID]", title: "Best match highlights" }],
-    results: null,
+    videos: [{ type: "youtube", src: "[YOUTUBE_VIDEO_ID]", shape: "portrait", title: "Best match highlights" }],
     drawings: "",
     documents: [],
+    conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
     links: [
       { name: "GitHub repository", url: "https://github.com/Yeyint-27/Berkeley-Battle-Bot-Competition", detail: "Project files" },
     ],
-    lessons: ["[Lesson from competing]"],
   },
 
   {
@@ -197,16 +174,13 @@ const PROJECTS = [
     tags: ["Failure analysis", "Testing", "Thermal"],
     cover: "projects/turbojet/img/cover.webp",
     hero: { type: "image", src: "projects/turbojet/img/cover.webp" },
-    stats: [],
     overview: "[The engine, the test, what failed, and how you worked out why.]",
-    constraints: [],
-    decisions: [{ q: "What caused the failure?", a: "[Your root-cause reasoning and the evidence.]" }],
-    figures: [{ src: "projects/turbojet/img/damage.webp", caption: "Fig 1. Post-test damage" }],
+    data: [], // e.g. { label: "Peak EGT", value: "750 °C" }
+    figures: [{ src: "projects/turbojet/img/damage.webp", title: "Post-test damage", caption: "" }],
     videos: [{ type: "file", src: "projects/turbojet/videos/test-run.mp4", poster: "", title: "Test run" }],
-    results: null,
     drawings: "",
     documents: [], // later: { name: "Failure analysis report", path: "projects/turbojet/docs/failure-analysis.pdf", detail: "PDF" }
+    conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
     links: [],
-    lessons: ["[What you would test differently]"],
   },
 ];
