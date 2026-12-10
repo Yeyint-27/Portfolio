@@ -131,7 +131,9 @@
     $("brand").textContent = SITE.name;
     const setLink = (id, href) => { const a = $(id); if (!a) return; if (href && !href.includes("[")) a.href = href; else a.remove(); };
     setLink("nav-email", SITE.email ? "mailto:" + SITE.email : "");
-    setLink("nav-linkedin", SITE.linkedin);
+    if ($("nav-email") && SITE.email) $("nav-email").textContent = SITE.email;
+    const li = $("nav-linkedin");
+    if (li) li.href = SITE.linkedin && !SITE.linkedin.includes("[") ? SITE.linkedin : "#";
     setLink("nav-github", SITE.github);
     setLink("nav-resume", SITE.resume);
     resumeViewer();

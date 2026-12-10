@@ -1,5 +1,10 @@
 # Site update log
 
+## site-update-6 (2026-12-09)
+- Top bar shows the email address (zay.yy.thaw@gmail.com) instead of "Email"
+- LinkedIn link always shown in the top bar (paste your profile URL in js/content.js)
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js
+
 ## site-update-5 (2026-12-09)
 - Full name "Zay Ye Yint Thaw" moved into the top bar (replaces "Zay Thaw"), on every page
 - Removed the "PORTFOLIO" tag and the name line from the intro
