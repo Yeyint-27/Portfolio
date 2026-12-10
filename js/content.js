@@ -15,20 +15,23 @@ const SITE = {
   linkedin: "https://www.linkedin.com/in/[your-handle]",
   github: "https://github.com/Yeyint-27",
   resume: "assets/resume.pdf",
-  photo: "assets/img/headshot.webp",
+  photo: "assets/img/headshot.jpg", // .jpg, .jpeg, .png or .webp all work
 
   education: [
     { school: "San José State University", detail: "B.S. Mechanical Engineering · Transfer, Fall 2027" },
     { school: "De Anza College", detail: "Mechanical Engineering · GPA 3.8+" },
   ],
 
-  certifications: ["SolidWorks CSWA", "SolidWorks CSWP (in progress)"],
+  // Certifications: add "file" to make it a button that opens the PDF
+  certifications: [
+    { name: "SolidWorks CSWA", file: "assets/certs/cswa.pdf" },
+  ],
 
   skills: {
-    "CAD and design": ["SolidWorks", "GD&T", "Tolerance analysis", "Assembly design"],
-    "Analysis": ["ANSYS (developing)", "MATLAB (developing)", "Hand calculations", "Failure analysis"],
-    "Manufacturing": ["3D printing (FDM)", "Hand fabrication", "Assembly and testing"],
-    "Programming": ["[Python]", "[C++ / Arduino]", "[add yours]"],
+    "CAD and design": ["SolidWorks", "CAD", "3D modeling", "Tolerance stack-up analysis", "GD&T"],
+    "Analysis": ["ANSYS (developing)", "MATLAB (developing)", "Failure analysis"],
+    "Manufacturing": ["3D printing (FDM)", "Assembly and testing"],
+    "Programming": ["Python", "Arduino"],
   },
 
   /* ---- Tailoring per application ----

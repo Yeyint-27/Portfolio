@@ -33,8 +33,10 @@
       box.appendChild(el("span", { text: "Add image: " + (src || alt || "") }));
     };
     if (!src) { placeholder(); return box; }
-    const i = el("img", { src: src, alt: alt || "", loading: "lazy" });
-    i.addEventListener("error", placeholder);
+    const base = src.replace(/\.(webp|jpe?g|png)$/i, "");
+    const tries = /\.(webp|jpe?g|png)$/i.test(src) ? [src].concat([".jpg", ".jpeg", ".png", ".webp"].map((x) => base + x).filter((x) => x !== src)) : [src];
+    const i = el("img", { src: tries.shift(), alt: alt || "", loading: "lazy" });
+    i.addEventListener("error", () => { if (tries.length) i.src = tries.shift(); else placeholder(); });
     box.appendChild(i);
     return box;
   }
@@ -55,56 +57,89 @@
   }
 
   // ---------- shared header/footer ----------
-  // Resume: clicking any resume link opens a viewer with download + new-tab options
+  // Document viewer: resume and certificates open on the page with Download + new-tab options
+  let openDoc = (title, path) => window.open(path, "_blank");
   function resumeViewer() {
     const dlg = $("resume-dialog");
-    if (!dlg || !SITE.resume) return;
-    $("resume-download").href = SITE.resume;
-    $("resume-open").href = SITE.resume;
+    if (!dlg) return;
     const view = $("resume-view");
-    let loaded = false;
-    function open(e) {
-      if (e) e.preventDefault();
-      if (!dlg.showModal) { window.open(SITE.resume, "_blank"); return; }
-      if (!loaded) {
-        loaded = true;
-        fetch(SITE.resume, { method: "HEAD" }).then((r) => {
-          if (!r.ok) throw 0;
-          view.appendChild(el("object", { data: SITE.resume + "#view=FitH", type: "application/pdf" }, [
-            el("p", { class: "muted small", style: "padding:20px" }, ["Your browser can't preview PDFs here. Use Download or Open in new tab."]),
-          ]));
-        }).catch(() => {
-          view.classList.add("placeholder");
-          view.textContent = "Add your resume PDF at: " + SITE.resume;
-        });
-      }
+    openDoc = function (title, path) {
+      if (!dlg.showModal) { window.open(path, "_blank"); return; }
+      $("doc-title").textContent = title;
+      $("resume-download").href = path;
+      $("resume-open").href = path;
+      view.className = "resume-view";
+      view.innerHTML = "";
+      fetch(path, { method: "HEAD" }).then((r) => {
+        if (!r.ok) throw 0;
+        view.appendChild(el("object", { data: path + "#view=FitH", type: "application/pdf" }, [
+          el("p", { class: "muted small", style: "padding:20px" }, ["Your browser can't preview PDFs here. Use Download or Open in new tab."]),
+        ]));
+      }).catch(() => {
+        view.classList.add("placeholder");
+        view.textContent = "Add the PDF at: " + path;
+      });
       dlg.showModal();
-    }
+    };
     const nav = $("nav-resume");
-    if (nav) nav.addEventListener("click", open);
-    document.addEventListener("click", (e) => { const a = e.target.closest("[data-resume]"); if (a) open(e); });
+    if (nav && SITE.resume) nav.addEventListener("click", (e) => { e.preventDefault(); openDoc("Resume", SITE.resume); });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-doc]");
+      if (a) { e.preventDefault(); openDoc(a.dataset.title || "Document", a.dataset.doc); }
+    });
     $("resume-close").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   }
 
+  // Nav highlight: appears only while the cursor is on a link, and slides between links
+  function navPill() {
+    const nav = document.querySelector(".nav nav");
+    if (!nav || !matchMedia("(hover: hover)").matches) return;
+    const pill = el("span", { class: "nav-pill", "aria-hidden": "true" });
+    nav.prepend(pill);
+    let current = null;
+    function place(a, instant) {
+      if (instant) pill.style.transition = "opacity .2s ease";
+      pill.style.width = a.offsetWidth + "px";
+      pill.style.height = a.offsetHeight + "px";
+      pill.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+      if (instant) { pill.offsetWidth; pill.style.transition = ""; }
+    }
+    function show(a) {
+      const wasHidden = !pill.classList.contains("show");
+      if (current) current.classList.remove("on-pill");
+      current = a;
+      a.classList.add("on-pill");
+      place(a, wasHidden);
+      pill.classList.add("show");
+    }
+    function hide() {
+      pill.classList.remove("show");
+      if (current) current.classList.remove("on-pill");
+      current = null;
+    }
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("mouseenter", () => show(a));
+      a.addEventListener("focus", () => show(a));
+      a.addEventListener("blur", hide);
+    });
+    nav.addEventListener("mouseleave", hide);
+    addEventListener("resize", () => current && place(current, true));
+  }
+
   function common() {
-    $("brand").textContent = SITE.shortName || SITE.name;
+    $("brand").textContent = SITE.name;
     const setLink = (id, href) => { const a = $(id); if (!a) return; if (href && !href.includes("[")) a.href = href; else a.remove(); };
     setLink("nav-email", SITE.email ? "mailto:" + SITE.email : "");
     setLink("nav-linkedin", SITE.linkedin);
     setLink("nav-github", SITE.github);
     setLink("nav-resume", SITE.resume);
     resumeViewer();
+    navPill();
     const f = $("contact");
     if (f) {
       f.appendChild(el("div", { class: "wrap footer-inner" }, [
         el("p", { text: "© " + new Date().getFullYear() + " " + SITE.name }),
-        el("div", { class: "links" }, [
-          el("a", { href: "mailto:" + SITE.email, text: "Email" }),
-          SITE.linkedin ? el("a", { href: SITE.linkedin, target: "_blank", rel: "noopener", text: "LinkedIn" }) : null,
-          SITE.github ? el("a", { href: SITE.github, target: "_blank", rel: "noopener", text: "GitHub" }) : null,
-          el("a", { href: SITE.resume, "data-resume": "", text: "Resume" }),
-        ]),
       ]));
     }
   }
@@ -112,7 +147,6 @@
   // ---------- home page ----------
   function home() {
     document.title = SITE.name + " · Engineering portfolio";
-    $("location").textContent = SITE.location;
     $("headline").textContent = SITE.headline;
     $("intro").textContent = SITE.intro;
     $("hero-photo").appendChild(img(SITE.photo, SITE.name, "round"));
@@ -134,7 +168,13 @@
 
     (SITE.education || []).forEach((e) =>
       $("education").appendChild(el("li", {}, [el("strong", { text: e.school }), el("span", { class: "muted", text: e.detail })])));
-    (SITE.certifications || []).forEach((c) => $("certs").appendChild(el("li", { text: c })));
+    (SITE.certifications || []).forEach((c) => {
+      const name = typeof c === "string" ? c : c.name;
+      const file = typeof c === "string" ? "" : c.file;
+      $("certs").appendChild(el("li", {}, [file
+        ? el("a", { class: "doc-btn", href: file, "data-doc": file, "data-title": name }, [name, el("span", { class: "doc-tag", text: "PDF" })])
+        : name]));
+    });
     Object.entries(SITE.skills || {}).forEach(([group, list]) => {
       $("skills").appendChild(el("div", { class: "skill-group" }, [
         el("p", { class: "small muted", text: group }),

@@ -1,0 +1,35 @@
+# Site update log
+
+## site-update-5 (2026-12-09)
+- Full name "Zay Ye Yint Thaw" moved into the top bar (replaces "Zay Thaw"), on every page
+- Removed the "PORTFOLIO" tag and the name line from the intro
+- Removed "San Jose, CA" from the intro
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js
+
+## site-update-4 (2026-12-09)
+- "Zay Ye Yint Thaw  PORTFOLIO" title added at the very top of the intro
+- Headshot path is now assets/img/headshot.jpg (.jpeg, .png and .webp also work)
+- Skills: CAD and design = SolidWorks, CAD, 3D modeling, Tolerance stack-up analysis, GD&T
+- Skills: removed Hand calculations (Analysis) and Hand fabrication (Manufacturing)
+- Skills: Programming = Python, Arduino
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js
+
+## site-update-3 (2026-12-09)
+- Removed "SolidWorks CSWP (in progress)" from Certifications
+- SolidWorks CSWA is now a button that opens the certificate PDF (assets/certs/cswa.pdf) with Download and Open in new tab
+- Top-bar highlight now only appears while the cursor is on a link; Resume is no longer filled by default
+- CSWA button turns violet-navy only on hover
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js
+
+## site-update-2 (2026-12-09)
+- Removed the Email / LinkedIn / GitHub / Resume links from the footer (they're in the top bar)
+Files: js/main.js (zip includes every file changed since the original template)
+
+## site-update-1 (2026-12-09)
+- White background with deep space violet-navy accents (#2E2A85)
+- Email, GitHub, LinkedIn and Resume moved to the top bar; LinkedIn hidden until filled in
+- Removed the "View projects" and "Download resume" hero buttons
+- Resume opens a viewer with Download PDF and Open in new tab
+- Sliding violet-navy highlight follows the cursor across the top bar
+- Real email and GitHub filled in
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js
