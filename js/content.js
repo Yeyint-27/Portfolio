@@ -48,7 +48,8 @@ const SITE = {
 /* ============================================================
    PROJECTS
    Each project gets its own page automatically: project.html?id=<id>
-   Put the files for a project in projects/<id>/ (img, videos, cad, code, docs).
+   Put a project's photos, videos and PDFs in projects/<id>/ (img, videos, docs).
+   CAD files and code live elsewhere (GitHub etc.): add them under "links".
    Delete any section you do not need — empty sections are hidden.
    ============================================================ */
 
@@ -62,7 +63,7 @@ const PROJECTS = [
     summary: "Compact, low-backlash cycloidal reducer for robot arm joints.",
     tags: ["SolidWorks", "ANSYS", "GD&T", "3D printing"],
     cover: "projects/cycloidal-actuator/img/cover.webp",
-    hero: { type: "video", src: "projects/cycloidal-actuator/videos/hero.mp4", poster: "projects/cycloidal-actuator/img/cover.webp" },
+    hero: { type: "image", src: "projects/cycloidal-actuator/img/cover.webp" },
 
     stats: [
       { label: "Reduction ratio", value: "[XX : 1]" },
@@ -87,10 +88,11 @@ const PROJECTS = [
     ],
 
     figures: [
-      { src: "projects/cycloidal-actuator/img/sketch.webp", caption: "Fig 1. Initial sketch and hand calculations" },
-      { src: "projects/cycloidal-actuator/img/exploded.webp", caption: "Fig 2. Exploded CAD assembly" },
-      { src: "projects/cycloidal-actuator/img/fea.webp", caption: "Fig 3. ANSYS stress plot of the cycloid disc" },
-      { src: "projects/cycloidal-actuator/img/build.webp", caption: "Fig 4. Assembled prototype" },
+      // In chronological order, top to bottom. title = short name, caption = one line of detail.
+      { src: "projects/cycloidal-actuator/img/01-parts.webp", title: "Parts layout", caption: "Printed housing with pin ring, two cycloid discs, output plate, steel dowel pins, main bearing and NEMA 17 motor before assembly." },
+      { src: "projects/cycloidal-actuator/img/02-internals.webp", title: "Cycloid stage", caption: "Cycloid disc seated inside the ring of steel pins, with the output pins through the disc and the eccentric cam at the center." },
+      { src: "projects/cycloidal-actuator/img/03-output-face.webp", title: "Assembled output", caption: "Closed actuator: output face on the main bearing, with brass threaded inserts for mounting." },
+      { src: "projects/cycloidal-actuator/img/04-electronics.webp", title: "Control electronics", caption: "Test setup: ESP32 dev board driving a TMC2209 stepper driver on a breadboard." },
     ],
 
     videos: [
@@ -112,29 +114,13 @@ const PROJECTS = [
       note: "[Explain any missed target and what you would change.]",
     },
 
-    cad: {
-      viewer: "projects/cycloidal-actuator/cad/actuator.glb", // rotatable 3D model in the browser
-      onshape: "", // optional: paste an Onshape public embed link instead
-      files: [
-        { name: "Full assembly", path: "projects/cycloidal-actuator/cad/actuator-assembly.step", format: "STEP" },
-        { name: "SolidWorks pack-and-go", path: "projects/cycloidal-actuator/cad/actuator-solidworks.zip", format: "SLDASM / SLDPRT" },
-        { name: "Printable parts", path: "projects/cycloidal-actuator/cad/printable-parts.zip", format: "STL" },
-      ],
-    },
 
-    code: {
-      repo: "", // optional: link to a GitHub repo
-      files: [
-        { name: "cycloid_profile.py", path: "projects/cycloidal-actuator/code/cycloid_profile.py", lang: "python", desc: "Generates the cycloid disc profile points" },
-      ],
-    },
 
-    drawings: "projects/cycloidal-actuator/docs/drawings.pdf", // shown in an embedded PDF viewer
+    drawings: "", // later: "projects/cycloidal-actuator/docs/drawings.pdf" (shown in a PDF viewer)
 
-    documents: [
-      { name: "Design report", path: "projects/cycloidal-actuator/docs/design-report.pdf", detail: "PDF · [XX] pages" },
-      { name: "FEA summary", path: "projects/cycloidal-actuator/docs/fea-summary.pdf", detail: "PDF · [X] pages" },
-      { name: "Raw test data", path: "projects/cycloidal-actuator/docs/test-data.csv", detail: "CSV" },
+    documents: [], // later: { name: "Design report", path: "projects/cycloidal-actuator/docs/design-report.pdf", detail: "PDF" }
+    links: [
+      { name: "GitHub repository", url: "https://github.com/Yeyint-27/3d-printed-Cycloidal-Drive-Actuator-23-1", detail: "CAD files and code" },
     ],
 
     lessons: [
@@ -167,20 +153,11 @@ const PROJECTS = [
     figures: [{ src: "projects/q-rot/img/render.webp", caption: "Fig 1. Current CAD render" }],
     videos: [],
     results: null,
-    cad: {
-      viewer: "projects/q-rot/cad/q-rot.glb",
-      onshape: "",
-      files: [{ name: "Current assembly", path: "projects/q-rot/cad/q-rot.step", format: "STEP" }],
-    },
-    code: {
-      repo: "",
-      files: [
-        { name: "inverse_kinematics.py", path: "projects/q-rot/code/inverse_kinematics.py", lang: "python", desc: "[Placeholder] Joint angles from a target position" },
-        { name: "joint_control.ino", path: "projects/q-rot/code/joint_control.ino", lang: "cpp", desc: "[Placeholder] Stepper joint control firmware" },
-      ],
-    },
     drawings: "",
     documents: [],
+    links: [
+      // { name: "GitHub repository", url: "https://github.com/Yeyint-27/ ...", detail: "CAD files and code" },
+    ],
     lessons: ["[Leadership or design lesson so far]"],
   },
 
@@ -204,10 +181,11 @@ const PROJECTS = [
     figures: [],
     videos: [{ type: "youtube", src: "[YOUTUBE_VIDEO_ID]", title: "Best match highlights" }],
     results: null,
-    cad: null,
-    code: null,
     drawings: "",
     documents: [],
+    links: [
+      { name: "GitHub repository", url: "https://github.com/Yeyint-27/Berkeley-Battle-Bot-Competition", detail: "Project files" },
+    ],
     lessons: ["[Lesson from competing]"],
   },
 
@@ -228,10 +206,9 @@ const PROJECTS = [
     figures: [{ src: "projects/turbojet/img/damage.webp", caption: "Fig 1. Post-test damage" }],
     videos: [{ type: "file", src: "projects/turbojet/videos/test-run.mp4", poster: "", title: "Test run" }],
     results: null,
-    cad: null,
-    code: null,
     drawings: "",
-    documents: [{ name: "Failure analysis report", path: "projects/turbojet/docs/failure-analysis.pdf", detail: "PDF" }],
+    documents: [], // later: { name: "Failure analysis report", path: "projects/turbojet/docs/failure-analysis.pdf", detail: "PDF" }
+    links: [],
     lessons: ["[What you would test differently]"],
   },
 ];

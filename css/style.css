@@ -207,3 +207,27 @@ dialog img { max-height: 78vh; margin: 0 auto 8px; border-radius: 8px; }
 
 /* full name in the top bar */
 .brand { font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }
+
+/* design figures: full photo at its own shape, never cropped, one per row */
+.gallery-stack { display: flex; flex-direction: column; gap: 72px; margin: 36px 0 12px; }
+.shot { margin: 0; }
+.full-shot { width: 100%; background: none; cursor: zoom-in; display: flex; justify-content: center; overflow: visible; }
+.full-shot img { width: auto; height: auto; max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 14px;
+  box-shadow: 0 24px 48px -28px rgba(22, 19, 58, .45); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.full-shot:hover img { transform: scale(1.01); }
+.full-shot.placeholder { aspect-ratio: 16 / 10; background: repeating-linear-gradient(45deg, #fff, #fff 10px, var(--accent-soft) 10px, var(--accent-soft) 20px); }
+.shot figcaption { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.shot-no { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; color: var(--accent); }
+.shot-text strong { display: block; font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 2px; letter-spacing: -.01em; }
+.shot-text span { font-size: .92rem; color: var(--muted); line-height: 1.55; }
+/* main project image: full photo, never cropped */
+.hero-media { aspect-ratio: auto; background: none; display: flex; justify-content: center; overflow: visible; }
+.hero-media img { width: auto; height: auto; max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 48px -28px rgba(22, 19, 58, .45); }
+.hero-media.placeholder { aspect-ratio: 16 / 9; background: repeating-linear-gradient(45deg, #fff, #fff 10px, var(--accent-soft) 10px, var(--accent-soft) 20px); }
+/* home cards: whole photo visible */
+.card .media.cover { background: #f4f3fa; }
+.card .media.cover img { object-fit: contain; }
+.reveal-up { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal-up.in { opacity: 1; transform: none; }
+@media (max-width: 720px) { .gallery-stack { gap: 44px; } .full-shot img, .hero-media img { border-radius: 10px; max-height: none; } .shot figcaption { grid-template-columns: 1fr; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .reveal-up { opacity: 1; transform: none; transition: none; } }

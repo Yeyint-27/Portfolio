@@ -225,20 +225,34 @@
     return [first, rest.length ? el("div", { class: "grid two" }, rest) : null];
   }
 
+  // Design figures: one large framed photo per row, top to bottom in chronological order
   function figures(list) {
     const lb = $("lightbox");
-    return el("div", { class: "grid two" }, list.map((f) => {
-      const m = img(f.src, f.caption);
-      m.classList.add("zoomable");
+    const total = String(list.length).padStart(2, "0");
+    return el("div", { class: "gallery-stack" }, list.map((f, i) => {
+      const m = img(f.src, f.title || f.caption);
+      m.classList.add("full-shot");
       m.addEventListener("click", () => {
         if (m.classList.contains("placeholder") || !lb.showModal) return;
         lb.querySelector("img").src = f.src;
-        lb.querySelector("p").textContent = f.caption || "";
+        lb.querySelector("p").textContent = [f.title, f.caption].filter(Boolean).join(" · ");
         lb.showModal();
       });
-      return el("figure", {}, [m, el("figcaption", { text: f.caption || "" })]);
+      return el("figure", { class: "shot reveal-up" }, [
+        m,
+        el("figcaption", {}, [
+          el("span", { class: "shot-no", text: String(i + 1).padStart(2, "0") + " / " + total }),
+          el("span", { class: "shot-text" }, [
+            f.title ? el("strong", { text: f.title }) : null,
+            f.caption ? el("span", { text: f.caption }) : null,
+          ]),
+        ]),
+      ]);
     }));
   }
+
+
+
 
   function results(r) {
     const head = el("tr", {}, ["Metric", "Target", "Measured"].map((h) => el("th", { text: h })));
@@ -258,84 +272,16 @@
     ]);
   }
 
-  function cadBlock(c) {
-    const out = [];
-    if (c.onshape) {
-      out.push(el("div", { class: "media ratio" }, [el("iframe", { src: c.onshape, title: "Onshape model", loading: "lazy", allowfullscreen: true })]));
-    } else if (c.viewer) {
-      const mv = el("model-viewer", { src: c.viewer, "camera-controls": true, "auto-rotate": true, "shadow-intensity": "0.6", exposure: "1", alt: "3D model" });
-      const box = el("div", { class: "viewer3d" }, [mv, el("p", { class: "viewer-hint small", text: "Drag to rotate · scroll or pinch to zoom" })]);
-      const missing = () => {
-        box.innerHTML = "";
-        box.classList.add("placeholder");
-        box.appendChild(el("span", { text: "Add 3D model (.glb): " + c.viewer }));
-      };
-      mv.addEventListener("error", missing);
-      fetch(c.viewer, { method: "HEAD" }).then((r) => { if (!r.ok) missing(); }).catch(missing);
-      out.push(box);
-    }
-    if (has(c.files)) {
-      out.push(el("div", { class: "files" }, c.files.map((f) => fileRow(f.name, f.format, f.path, "CAD", true))));
-    }
-    return out;
-  }
-
-  function codeBlock(c) {
-    const out = [];
-    if (c.repo) out.push(fileRow("Source repository", c.repo.replace(/^https?:\/\//, ""), c.repo, "GIT", false));
-    if (!has(c.files)) return out;
-
-    const tabs = el("div", { class: "code-tabs", role: "tablist" });
-    const desc = el("p", { class: "muted small code-desc" });
-    const code = el("code");
-    const pre = el("pre", { class: "code-pre" }, [code]);
-    const copyBtn = el("button", { class: "btn small", text: "Copy" });
-    const dlLink = el("a", { class: "btn small", text: "Download", download: true });
-    let current = "";
-
-    function show(f, tab) {
-      tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", "false"));
-      tab.setAttribute("aria-selected", "true");
-      desc.textContent = f.desc || "";
-      dlLink.href = f.path;
-      code.className = "language-" + (f.lang || "none");
-      code.textContent = "Loading " + f.name + "…";
-      fetch(f.path)
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then((t) => { current = t; code.textContent = t; if (window.Prism) Prism.highlightElement(code); })
-        .catch(() => {
-          current = "";
-          code.textContent = "Couldn't load " + f.path + ".\nAdd the file, or preview the site through a local server (see README).";
-        });
-    }
-
-    copyBtn.addEventListener("click", () => {
-      if (!current || !navigator.clipboard) return;
-      navigator.clipboard.writeText(current).then(() => {
-        copyBtn.textContent = "Copied";
-        setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
-      });
-    });
-
-    c.files.forEach((f, i) => {
-      const tab = el("button", { role: "tab", text: f.name, "aria-selected": "false" });
-      tab.addEventListener("click", () => show(f, tab));
-      tabs.appendChild(tab);
-      if (i === 0) setTimeout(() => show(f, tab), 0);
-    });
-
-    out.push(el("div", { class: "code-box" }, [
-      el("div", { class: "code-head" }, [tabs, el("div", { class: "code-actions" }, [copyBtn, dlLink])]),
-      desc, pre,
-    ]));
-    return out;
-  }
-
   function pdfViewer(path) {
+    const box = el("div", { class: "pdf-box" }, [el("object", { data: path + "#view=FitH", type: "application/pdf" }, [
+      el("p", { class: "muted small pdf-fallback" }, ["Your browser can't show the PDF here. ", el("a", { href: path, target: "_blank", rel: "noopener", text: "Open the drawings" })]),
+    ])]);
+    fetch(path, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => {
+      box.className = "placeholder";
+      box.textContent = "Add drawing PDF: " + path;
+    });
     return [
-      el("div", { class: "pdf-box" }, [el("object", { data: path + "#view=FitH", type: "application/pdf" }, [
-        el("p", { class: "muted small pdf-fallback" }, ["Your browser can't show the PDF here. ", el("a", { href: path, target: "_blank", rel: "noopener", text: "Open the drawings" })]),
-      ])]),
+      box,
       fileRow("Drawing set", "PDF", path, "PDF", true),
     ];
   }
@@ -359,16 +305,8 @@
 
     blocks.push(hero(p));
 
-    if (has(p.stats)) blocks.push(el("div", { class: "stats" }, p.stats.map((s) =>
-      el("div", { class: "stat" }, [el("p", { class: "small muted", text: s.label }), el("p", { class: "stat-val", text: s.value })]))));
 
-    // jump links to sections that exist
-    const nav = [
-      ["Overview", p.overview], ["Design", has(p.decisions) || has(p.figures)], ["Videos", has(p.videos)],
-      ["Results", p.results], ["CAD", p.cad], ["Code", p.code && (has(p.code.files) || p.code.repo)],
-      ["Drawings", p.drawings], ["Documents", has(p.documents)],
-    ].filter(([, ok]) => ok);
-    if (nav.length > 2) blocks.push(el("nav", { class: "jump" }, nav.map(([n]) => el("a", { href: "#" + n.toLowerCase(), text: n }))));
+
 
     if (p.overview || has(p.constraints)) {
       blocks.push(section("Overview", [
@@ -387,13 +325,13 @@
 
     if (has(p.videos)) blocks.push(section("Videos", videoBlock(p.videos), "videos"));
     if (p.results && has(p.results.rows)) blocks.push(section("Results", results(p.results), "results"));
-    if (p.cad) blocks.push(section("CAD", cadBlock(p.cad), "cad"));
-    if (p.code && (has(p.code.files) || p.code.repo)) blocks.push(section("Code", codeBlock(p.code), "code"));
     if (p.drawings) blocks.push(section("Drawings", pdfViewer(p.drawings), "drawings"));
     if (has(p.documents)) blocks.push(section("Documents", [el("div", { class: "files" }, p.documents.map((d) => {
       const isPdf = /\.pdf$/i.test(d.path);
       return fileRow(d.name, d.detail, d.path, isPdf ? "PDF" : "FILE", !isPdf);
     }))], "documents"));
+    if (has(p.links)) blocks.push(section("Links", [el("div", { class: "files" }, p.links.map((l) =>
+      fileRow(l.name, l.detail || l.url.replace(/^https?:\/\//, ""), l.url, "LINK", false)))], "links"));
     if (has(p.lessons)) blocks.push(section("Lessons learned", [el("ul", {}, p.lessons.map((l) => el("li", { text: l })))], "lessons"));
 
     // previous / next project
@@ -419,4 +357,10 @@
   common();
   if (document.body.dataset.page === "home") home();
   if (document.body.dataset.page === "project") project();
+  (function () {
+    const items = document.querySelectorAll(".reveal-up");
+    if (!("IntersectionObserver" in window)) { items.forEach((x) => x.classList.add("in")); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+    items.forEach((x) => io.observe(x));
+  })();
 })();

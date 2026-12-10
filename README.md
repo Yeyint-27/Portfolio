@@ -19,8 +19,6 @@ Each project has its own folder:
 projects/<project-id>/
   img/     photos, renders, ANSYS plots   (.webp or .jpg, ~1600px wide, <300 KB)
   videos/  short clips                    (.mp4, 720p, <10 MB each)
-  cad/     STEP, SolidWorks zip, STL, GLB
-  code/    .py .ino .cpp .m files          (shown in the code viewer)
   docs/    PDFs, CSV data
 ```
 
@@ -28,35 +26,24 @@ Put `resume.pdf` and `img/headshot.webp` in `assets/`.
 
 Make sure the file names match the paths in `content.js` exactly (they're case-sensitive once online).
 
-## 3. CAD files
+## 3. CAD files and code
 
-| Format | Why include it | How to make it in SolidWorks |
-|---|---|---|
-| **STEP** | Opens in any CAD program | File → Save As → STEP AP214 |
-| **SolidWorks zip** | Full feature tree for reviewers | File → Pack and Go → Save to Zip |
-| **STL** | Printable parts | File → Save As → STL |
-| **GLB** | The rotating 3D viewer on the page | SolidWorks Visualize → Export → glTF/GLB, or open the STEP in Blender (with a CAD import add-on) or a free online STEP-to-GLB converter |
-| **PDF drawings** | GD&T drawing set | Drawing → File → Save As → PDF |
+CAD files and code are not stored on this site. Keep them on GitHub (or another platform) and link to them from each project's `links` list in `js/content.js`:
 
-Keep GLB files under ~15 MB. Reduce detail (hide fasteners and internal hardware) if a file is too big.
+```js
+links: [
+  { name: "GitHub repository", url: "https://github.com/Yeyint-27/your-repo", detail: "CAD files and code" },
+],
+```
 
-Alternative to GLB: make the model public in Onshape and paste its embed link into `cad.onshape`.
-
-## 4. Code files
-
-Drop source files into the project's `code/` folder and list them under `code.files` in `content.js`.
-Supported highlighting: `python`, `cpp` (use it for `.ino` too), `c`, `matlab`. For larger codebases, put the code on GitHub and set `code.repo` to the link.
-
-The three example code files are placeholders. Replace them with your own code.
-
-## 5. Preview on your computer
+## 4. Preview on your computer
 
 The code viewer loads files from the site's folders, and browsers block that when you double-click `index.html`. Preview through a local server instead:
 
 - **VS Code:** install the "Live Server" extension → right-click `index.html` → "Open with Live Server"
 - **Or in a terminal** in this folder: `python -m http.server 8000`, then open http://localhost:8000
 
-## 6. Tailor it per application
+## 5. Tailor it per application
 
 Each profile in `SITE.profiles` is a list of projects in a chosen order:
 
@@ -65,11 +52,11 @@ Each profile in `SITE.profiles` is a list of projects in a chosen order:
 
 Add new profiles for specific companies, then send that link in your email.
 
-## 7. Change the look
+## 6. Change the look
 
 Edit the colors at the top of `css/style.css` (`--accent` is the main color). Dark mode switches on automatically with the visitor's system setting.
 
-## 8. Publish (no GitHub interface needed)
+## 7. Publish (no GitHub interface needed)
 
 **Fastest: Netlify Drop**
 1. Go to app.netlify.com/drop and sign up for free.

@@ -1,5 +1,19 @@
 # Site update log
 
+## site-update-9 (2026-12-09)
+- Removed the CAD section (3D viewer and CAD downloads) and the Code section (code viewer) from project pages
+- New "Links" section on project pages for GitHub / other platforms holding CAD and code
+- Drawings section shows a placeholder until the PDF is added
+- Removed raw CSV data from documents; site now holds only photos, videos and PDFs
+- Removed the code-highlighting and 3D-viewer libraries (faster page loads)
+- README updated
+- Project pages: removed the spec cards (ratio, torque, backlash, mass) and the section jump buttons under the title
+- Design photos: one large framed photo per row (same width as the main image), top to bottom in chronological order, shown whole at their own shape (never cropped, up to 85% of screen height); numbered "01 / 04" with a title and one-line caption; gentle fade-in; click enlarges
+- Main project image and home-page project cards show the whole photo (never cropped)
+- Cycloidal actuator: real photos added (cover, parts layout, cycloid stage, assembled output, control electronics)
+- All projects: no Drawings or Documents for now (actuator drawings, design report, FEA summary and turbojet failure analysis report removed until the files exist)
+Files: index.html, project.html, css/style.css, js/main.js, js/content.js, README.md
+
 ## site-update-8 (2026-12-09)
 - New intro headline: "Hi, I'm Zay, a mechanical engineering student."
 - New intro paragraph (De Anza → SJSU Fall 2027; mechanical systems, automation, manufacturing)
