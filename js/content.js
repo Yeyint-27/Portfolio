@@ -67,10 +67,10 @@ const PROJECTS = [
 
     // One continuous write-up. Use a list of strings for several paragraphs.
     overview: [
-      "[ I built a compact 23:1 cycloidal actuator for my three-axis robotic arm to get more torque from a NEMA 17 stepper motor and reduce play when the joint changes direction. I designed the reducer in SolidWorks using two cycloidal discs and a ring of 24 rollers, then printed the discs and housing on my Bambu Lab P1S. Off-the-shelf bearings and fasteners made it easy to take the actuator apart and test changes as I moved from the original 19:1 prototype to the final 23:1 design. To test the actuator, I used a 10 cm lever to lift a 1.1 kg load, which applied about 1.08 N·m of torque at the joint when the lever was horizontal. I also measured about 0.87° of backlash when the output changed direction.]",
+      " I designed and built a modular cycloidal actuator from scratch for my robotic arm. I wanted a joint I could assemble, take apart, and modify as the arm developed. In SolidWorks, I planned the assembly sequence alongside the geometry, thinking through how the discs, rollers, bearings, and output shaft would fit into the housing and how I would reach the fasteners once the parts were in place. I 3D-printed the custom components, assembled the gearbox by hand, and tested it under load and during changes in direction. The modular design let me remove and revise individual parts, then reassemble the actuator and test each change.",
     ],
 
-    // A few key numbers or facts (label + value)
+    // A few key numbers or facts (label + value) 
     data: [
       { label: "Torque test peak reading", value: "3.49 Nm" },
       { label: "Theoretical reduction ratio", value: "23 : 1" },
