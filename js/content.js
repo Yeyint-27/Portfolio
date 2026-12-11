@@ -56,12 +56,12 @@ const SITE = {
 const PROJECTS = [
   {
     id: "cycloidal-actuator",
-    title: "Cycloidal gear actuator",
+    title: "Cycloidal drive actuator",
     status: "Complete", // "Complete" or "In development"
-    dates: "[Month Year – Month Year]",
-    role: "Solo project · design, analysis, fabrication, testing",
+    dates: "[August 2026 – September 2026]",
+    role: "Summer project, design, analysis, fabrication, testing",
     summary: "Compact, low-backlash cycloidal reducer for robot arm joints.",
-    tags: ["SolidWorks", "ANSYS", "GD&T", "3D printing"],
+    tags: ["SolidWorks", "ANSYS", "3D printing"],
     cover: "projects/cycloidal-actuator/img/cover.webp",
     hero: { type: "image", src: "projects/cycloidal-actuator/img/cover.webp" },
 
