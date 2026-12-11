@@ -61,7 +61,7 @@ const PROJECTS = [
     dates: "[August 2026 – September 2026]",
     role: "Summer project, design, analysis, fabrication, testing",
     summary: "Compact, low-backlash cycloidal reducer for robot arm joints.",
-    tags: ["SolidWorks", "ANSYS", "3D printing"],
+    tags: ["SolidWorks", "ANSYS", "GD&T", "Assembly", "3D printing"],
     cover: "projects/cycloidal-actuator/img/cover.webp",
     hero: { type: "image", src: "projects/cycloidal-actuator/img/cover.webp" },
 
@@ -74,9 +74,10 @@ const PROJECTS = [
 
     // A few key numbers or facts (label + value)
     data: [
-      { label: "Torque test peak reading", value: "≈ 3,970 g on the scale" },
-      { label: "Reduction ratio", value: "[XX : 1]" },
-      { label: "Motor", value: "NEMA 17 stepper, TMC2209 driver, ESP32" },
+      { label: "Torque test peak reading", value: "3.49 Nm" },
+      { label: "Theoretical reduction ratio", value: "23 : 1" },
+      { label: "Efficiency", value: "60% "},
+      { label: "Hardware", value: "NEMA 17, TMC2209 driver, ESP32, PSU LRS 350-24" },
       { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, brass inserts" },
     ],
 
