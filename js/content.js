@@ -67,7 +67,7 @@ const PROJECTS = [
 
     // One continuous write-up. Use a list of strings for several paragraphs.
     overview: [
-      "[What it is and why you built it. Example: A compact single-stage cycloidal reducer for robot arm joints, built to get low backlash and high torque from a NEMA 17 stepper.]",
+      "[ A compact single-stage cycloidal reducer for robot arm joints, built to get low backlash and high torque from a NEMA 17 stepper.]",
       "[How you designed it: CAD, key choices like pin count and eccentricity, printed parts and purchased hardware.]",
       "[How you built and tested it: assembly, the torque and endurance tests, what you found and changed.]",
     ],
@@ -78,7 +78,7 @@ const PROJECTS = [
       { label: "Theoretical reduction ratio", value: "23 : 1" },
       { label: "Efficiency", value: "60% "},
       { label: "Hardware", value: "NEMA 17, TMC2209 driver, ESP32, PSU LRS 350-24" },
-      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, m3 fasteners, bearings, brass inserts" },
+      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, m3 fasteners, bearings brass inserts" },
     ],
 
     // Photo sections, stacked in chronological order. Each shows its first photo;
@@ -106,7 +106,7 @@ const PROJECTS = [
     videos: [
       // type "file": an MP4 in this project's videos folder (under ~20 MB)
       // type "youtube": src is the video ID from the YouTube link (the part after v=)
-      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test" },
+      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test · peak ≈ 3,970 g on the scale" },
       { type: "youtube", src: "9wg3slhuDts", shape: "portrait", title: "Cycloid inside running" },
       { type: "youtube", src: "bUauHHagNB8", shape: "portrait", title: "Endurance test" },
     ],
