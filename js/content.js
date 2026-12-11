@@ -67,9 +67,7 @@ const PROJECTS = [
 
     // One continuous write-up. Use a list of strings for several paragraphs.
     overview: [
-      "[ A compact single-stage cycloidal reducer for robot arm joints, built to get low backlash and high torque from a NEMA 17 stepper.]",
-      "[How you designed it: CAD, key choices like pin count and eccentricity, printed parts and purchased hardware.]",
-      "[How you built and tested it: assembly, the torque and endurance tests, what you found and changed.]",
+      "[ I built a compact 23:1 cycloidal actuator for my three-axis robotic arm to get more torque from a NEMA 17 stepper motor and reduce play when the joint changes direction. I designed the reducer in SolidWorks using two cycloidal discs and a ring of 24 rollers, then printed the discs and housing on my Bambu Lab P1S. Off-the-shelf bearings and fasteners made it easy to take the actuator apart and test changes as I moved from the original 19:1 prototype to the final 23:1 design. To test the actuator, I used a 10 cm lever to lift a 1.1 kg load, which applied about 1.08 N·m of torque at the joint when the lever was horizontal. I also measured about 0.87° of backlash when the output changed direction.]",
     ],
 
     // A few key numbers or facts (label + value)
