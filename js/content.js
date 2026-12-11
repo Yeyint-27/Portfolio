@@ -78,7 +78,7 @@ const PROJECTS = [
       { label: "Theoretical reduction ratio", value: "23 : 1" },
       { label: "Efficiency", value: "60% "},
       { label: "Hardware", value: "NEMA 17, TMC2209 driver, ESP32, PSU LRS 350-24" },
-      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, brass inserts" },
+      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, m3 fasteners, bearings, brass inserts" },
     ],
 
     // Photo sections, stacked in chronological order. Each shows its first photo;
