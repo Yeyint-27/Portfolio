@@ -154,7 +154,7 @@ const PROJECTS = [
     tags: ["3D modeling", "Electronics","Fabrication", "Teamwork", "Testing"],
     cover: "projects/combat-robot/img/cover.webp",
     hero: { type: "image", src: "projects/combat-robot/img/cover.webp" },
-    overview: "[We designed and built a mini 3d printed combat robot for the Berkeley competition, focusing on a lightweight chassis, efficient drive system, and a spinning weapon for competitive performance.]",
+    overview: "We designed and built a mini 3d printed combat robot for the Berkeley competition, focusing on a lightweight chassis, efficient drive system, and a spinning weapon for competitive performance.",
     data: [
       { label: "Weight", value: "0.985 lb" },
     ],
