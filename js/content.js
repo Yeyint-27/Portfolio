@@ -105,9 +105,10 @@ const PROJECTS = [
     videos: [
       // type "file": an MP4 in this project's videos folder (under ~20 MB)
       // type "youtube": src is the video ID from the YouTube link (the part after v=)
-      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test · peak ≈ 3,970 g on the scale" },
-      { type: "youtube", src: "9wg3slhuDts", shape: "portrait", title: "Cycloid inside running" },
+      { type: "youtube", src: "au-p88gxFvg", shape: "1080 / 1208", title: "Torque test · 4 000 g on the scale" },
+      { type: "youtube", src: "9wg3slhuDts", shape: "portrait", title: "Cycloidal mechanism" },
       { type: "youtube", src: "bUauHHagNB8", shape: "portrait", title: "Endurance test" },
+      { type: "youtube", src: "B4fOHamVVTY", shape: "1080 / 1208", title: "CAD model of the cycloidal mechanism" },
     ],
 
     drawings: "", // later: "projects/cycloidal-actuator/docs/drawings.pdf" (shown in a PDF viewer)
