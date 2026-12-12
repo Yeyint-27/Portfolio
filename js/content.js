@@ -84,8 +84,9 @@ const PROJECTS = [
     photoGroups: [
       { title: "CAD model", photos: [
         { src: "projects/cycloidal-actuator/img/cad-assembly.webp", title: "Full assembly", caption: "SolidWorks model of the actuator on its NEMA 17 motor." },
-        { src: "projects/cycloidal-actuator/img/cad-exploded.webp", title: "Exploded view", caption: "Output bearing, housing, output hub, output pins, two cycloid discs, eccentric cam, pin ring and motor mount." },
-        { src: "projects/cycloidal-actuator/img/cad-section.webp", title: "Cross section", caption: "Section through the assembly showing the output hub, cycloid discs, eccentric cam and pin ring." },
+        { src: "projects/cycloidal-actuator/img/cad-exploded.webp", title: "Exploded view", caption: "What's inside the actuator." },
+        { src: "projects/cycloidal-actuator/img/cad-section.webp", title: "Cross section", caption: "cross section of the actuator." },
+        { src: "projects/cycloidal-actuator/img/cycloidal-disk.webp", title: "Under the lid", caption: "View of cycloidal disc inside the housing." },
       ] },
       { title: "Analysis", photos: [
         // { src: "projects/cycloidal-actuator/img/fea-disc.webp", title: "ANSYS stress on the cycloid disc" },
