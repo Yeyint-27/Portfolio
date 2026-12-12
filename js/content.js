@@ -58,7 +58,7 @@ const PROJECTS = [
     id: "cycloidal-actuator",
     title: "Cycloidal drive actuator",
     status: "Complete", // "Complete" or "In development"
-    dates: "[August 2026 – September 2026]",
+    dates: "August 2026 – September 2026",
     role: "Summer project, design, analysis, fabrication, testing",
     summary: "Compact, low-backlash cycloidal reducer for robot arm joints.",
     tags: ["SolidWorks", "ANSYS", "GD&T", "Assembly", "3D printing"],
@@ -67,16 +67,16 @@ const PROJECTS = [
 
     // One continuous write-up. Use a list of strings for several paragraphs.
     overview: [
-      " I designed and built a modular cycloidal actuator from scratch for my robotic arm. I wanted a joint I could assemble, take apart, and modify as the arm developed. In SolidWorks, I planned the assembly sequence alongside the geometry, thinking through how the discs, rollers, bearings, and output shaft would fit into the housing and how I would reach the fasteners once the parts were in place. I 3D-printed the custom components, assembled the gearbox by hand, and tested it under load and during changes in direction. The modular design let me remove and revise individual parts, then reassemble the actuator and test each change.",
+      "I designed and built a modular cycloidal actuator from scratch for my robotic arm. I wanted a joint I could assemble, take apart, and modify as the arm developed. In SolidWorks, I planned the assembly sequence alongside the geometry, thinking through how the discs, rollers, bearings, and output shaft would fit into the housing and how I would reach the fasteners once the parts were in place. I 3D-printed the custom components, assembled the gearbox by hand, and tested it under load and during changes in direction. The modular design let me remove and revise individual parts, then reassemble the actuator and test each change.",
     ],
 
     // A few key numbers or facts (label + value) 
     data: [
       { label: "Torque test peak reading", value: "3.49 Nm" },
       { label: "Theoretical reduction ratio", value: "23 : 1" },
-      { label: "Efficiency", value: "60% "},
+      { label: "Efficiency", value: "60%" },
       { label: "Hardware", value: "NEMA 17, TMC2209 driver, ESP32, PSU LRS 350-24" },
-      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, m3 fasteners, bearings brass inserts" },
+      { label: "Manufacturing", value: "FDM printed parts, steel dowel pins, M3 fasteners, bearings, brass inserts" },
     ],
 
     // Photo sections, stacked in chronological order. Each shows its first photo;
@@ -85,7 +85,7 @@ const PROJECTS = [
       { title: "CAD model", photos: [
         { src: "projects/cycloidal-actuator/img/cad-assembly.webp", title: "Full assembly", caption: "SolidWorks model of the actuator on its NEMA 17 motor." },
         { src: "projects/cycloidal-actuator/img/cad-exploded.webp", title: "Exploded view", caption: "What's inside the actuator." },
-        { src: "projects/cycloidal-actuator/img/cad-section.webp", title: "Cross section", caption: "cross section of the actuator." },
+        { src: "projects/cycloidal-actuator/img/cad-section.webp", title: "Cross section", caption: "Cross section of the actuator." },
         { src: "projects/cycloidal-actuator/img/cycloidal-disk.webp", title: "Under the lid", caption: "View of cycloidal disc inside the housing." },
       ] },
       { title: "Analysis", photos: [
@@ -114,7 +114,7 @@ const PROJECTS = [
     drawings: "", // later: "projects/cycloidal-actuator/docs/drawings.pdf" (shown in a PDF viewer)
 
     documents: [], // later: { name: "Design report", path: "projects/cycloidal-actuator/docs/design-report.pdf", detail: "PDF" }
-    conclusion: "The actuator exceeded the initial efficiency target of 50% and exhibited low backlash during directional changes. Testing under load showed that the gearbox could increase output torque, although mechanical losses remained significant. The modular design allowed individual components to be replaced wear components easily and allow upgradable changes. Further testing is needed to evaluate dynamics loading, repeatability, accuracy, and long-term durability.",
+    conclusion: "The actuator exceeded the initial efficiency target of 50% and exhibited low backlash during directional changes. Testing under load showed that the gearbox could increase output torque, although mechanical losses remained significant. The modular design made it easy to replace worn components and upgrade parts. Further testing is needed to evaluate dynamics loading, repeatability, accuracy, and long-term durability.",
     links: [
       { name: "GitHub repository", url: "https://github.com/Yeyint-27/3d-printed-Cycloidal-Drive-Actuator-23-1", detail: "CAD files and code" },
     ],
@@ -148,13 +148,13 @@ const PROJECTS = [
     id: "combat-robot",
     title: "Combat robot",
     status: "Complete",
-    dates: "[Oct 2025 - Nov 2025]",
+    dates: "Oct 2025 – Nov 2025",
     role: "Team member · Berkeley Mini Killer Robot Competition",
     summary: "Competition combat robot built with a team for the Berkeley competition.",
     tags: ["3D modeling", "Electronics","Fabrication", "Teamwork", "Testing"],
     cover: "projects/combat-robot/img/cover.webp",
     hero: { type: "image", src: "projects/combat-robot/img/cover.webp" },
-    overview: "We designed and built a mini 3d printed combat robot for the Berkeley competition, focusing on a lightweight chassis, efficient drive system, and a spinning weapon for competitive performance.",
+    overview: "We designed and built a mini 3D-printed combat robot for the Berkeley competition, focusing on a lightweight chassis, efficient drive system, and a spinning weapon for competitive performance.",
     data: [
       { label: "Weight", value: "0.985 lb" },
     ],
@@ -196,8 +196,17 @@ const PROJECTS = [
     hero: { type: "image", src: "projects/turbojet/img/cover.webp" },
     overview: "[The engine, the test, what failed, and how you worked out why.]",
     data: [], // e.g. { label: "Peak EGT", value: "750 °C" }
-    figures: [{ src: "projects/turbojet/img/damage.webp", title: "Post-test damage", caption: "" }],
-    videos: [{ type: "file", src: "projects/turbojet/videos/test-run.mp4", poster: "", title: "Test run" }],
+    photoGroups: [
+      { title: "Test setup", photos: [
+        { src: "projects/turbojet/img/cover.webp", title: "Engine on the test stand", caption: "Turbocharger-based turbojet with combustion chamber, exhaust nozzle, propane supply and instrument panel, with the leaf blower attached to the compressor inlet." },
+        { src: "projects/turbojet/img/01-starter.webp", title: "Starter", caption: "Electric leaf blower with a taped extension, used to spin up the compressor for start." },
+        { src: "projects/turbojet/img/03-team.webp", title: "After the test", caption: "With the engine after the test run." },
+      ] },
+    ],
+    videos: [
+      { type: "youtube", src: "AOq6XCfLLe4", shape: "portrait", title: "Video 1" },
+      { type: "youtube", src: "fYz9MdrIO0c", shape: "portrait", title: "Video 2" },
+    ],
     drawings: "",
     documents: [], // later: { name: "Failure analysis report", path: "projects/turbojet/docs/failure-analysis.pdf", detail: "PDF" }
     conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",

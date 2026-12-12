@@ -1,5 +1,10 @@
 # Site update log
 
+## site-update-14 (2026-12-12)
+- Turbojet: 3 photos (Test setup), cover, 2 YouTube Shorts; old placeholder figure and video removed
+- Text fixes: date brackets removed, Manufacturing list commas, caption capitalization, Outcomes sentence, "3D-printed"
+- content.js built on your copy from 01:43
+
 ## site-update-13 (2026-12-12)
 - content.js: your latest version, plus combat robot photos (5 CAD, 3 physical), weight data and 2 YouTube Shorts
 - Includes everything from site-update-12 (combat robot images, data label color)
