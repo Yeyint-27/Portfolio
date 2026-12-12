@@ -112,7 +112,7 @@ const PROJECTS = [
     drawings: "", // later: "projects/cycloidal-actuator/docs/drawings.pdf" (shown in a PDF viewer)
 
     documents: [], // later: { name: "Design report", path: "projects/cycloidal-actuator/docs/design-report.pdf", detail: "PDF" }
-    conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
+    conclusion: "[The actuator exceeded the initial efficiency target of 50% and exhibited low backlash during directional changes. Testing under load showed that the gearbox could increase output torque, although mechanical losses remained significant. The modular design allowed individual components to be replaced wear components easily and allow upgradable changes. Further testing is needed to evaluate dynamics loading, repeatability, accuracy, and long-term durability.]",
     links: [
       { name: "GitHub repository", url: "https://github.com/Yeyint-27/3d-printed-Cycloidal-Drive-Actuator-23-1", detail: "CAD files and code" },
     ],
