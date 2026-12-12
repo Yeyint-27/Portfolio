@@ -1,5 +1,9 @@
 # Site update log
 
+## site-update-13 (2026-12-12)
+- content.js: your latest version, plus combat robot photos (5 CAD, 3 physical), weight data and 2 YouTube Shorts
+- Includes everything from site-update-12 (combat robot images, data label color)
+
 ## site-update-12 (2026-12-12)
 - Combat robot: 5 CAD renders, 3 physical assembly photos, cover photo, weight data, 2 YouTube Shorts
 - Data labels now the same dark color as their values

@@ -155,9 +155,27 @@ const PROJECTS = [
     cover: "projects/combat-robot/img/cover.webp",
     hero: { type: "image", src: "projects/combat-robot/img/cover.webp" },
     overview: "[What the robot did, and exactly which parts you designed or built.]",
-    data: [], // e.g. { label: "Weight class", value: "3 lb" }
-    figures: [],
-    videos: [{ type: "youtube", src: "[YOUTUBE_VIDEO_ID]", shape: "portrait", title: "Best match highlights" }],
+    data: [
+      { label: "Weight", value: "0.985 lb" },
+    ],
+    photoGroups: [
+      { title: "CAD model", photos: [
+        { src: "projects/combat-robot/img/cad-chassis.webp", title: "Chassis", caption: "Main chassis with the battery and electronics bays and the drive wheel slots." },
+        { src: "projects/combat-robot/img/cad-lid.webp", title: "Top plate", caption: "Top plate with cutouts for the drive wheels." },
+        { src: "projects/combat-robot/img/cad-weapon.webp", title: "Weapon", caption: "Toothed spinning weapon with lightening pockets." },
+        { src: "projects/combat-robot/img/cad-gear.webp", title: "Helical gear", caption: "" },
+        { src: "projects/combat-robot/img/cad-pinion.webp", title: "Helical pinion", caption: "" },
+      ] },
+      { title: "Physical assembly", photos: [
+        { src: "projects/combat-robot/img/01-top.webp", title: "Top view", caption: "Finished robot with the battery and electronics visible through the top plate." },
+        { src: "projects/combat-robot/img/02-weight.webp", title: "Weigh-in", caption: "0.985 lb on the scale." },
+        { src: "projects/combat-robot/img/cover.webp", title: "Finished robot", caption: "Side view of the finished robot." },
+      ] },
+    ],
+    videos: [
+      { type: "youtube", src: "vXqZoFZXSPo", shape: "portrait", title: "Video 1" },
+      { type: "youtube", src: "IDeQalLwS7E", shape: "portrait", title: "Video 2" },
+    ],
     drawings: "",
     documents: [],
     conclusion: "[Outcomes: what the tests showed (numbers vs. targets), the main failure or limit and its cause, and what the next iteration changes.]",
