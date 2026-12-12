@@ -268,7 +268,7 @@ dialog img { max-height: 78vh; margin: 0 auto 8px; border-radius: 8px; }
 .data-bullets { margin: 0; padding-left: 20px; }
 .data-bullets li { padding: 3px 0; line-height: 1.6; }
 .data-bullets li::marker { color: var(--accent); }
-.data-label { color: var(--muted); }
+.data-label { color: var(--text); }
 
 /* photo sections: neat ordered stack that spreads into a scrollable row */
 .photo-groups { display: flex; flex-direction: column; gap: 60px; margin-top: 8px; }
@@ -322,3 +322,8 @@ dialog img { max-height: 78vh; margin: 0 auto 8px; border-radius: 8px; }
 .vplayer.placeholder { background: repeating-linear-gradient(45deg, #fff, #fff 10px, var(--accent-soft) 10px, var(--accent-soft) 20px); display: flex; align-items: center; justify-content: center; }
 .group-head:has(> .group-count:only-child) { margin-bottom: 6px; }
 .strip-item { width: min-content; } .strip-title { line-height: 1.4; }
+
+/* hide the title line under photo and video stacks (keeps "View all →") */
+.deck-hint { font-size: 0; }
+.deck-hint .group-no { display: none; }
+.deck-hint .deck-more { font-size: .86rem; }

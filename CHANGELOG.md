@@ -1,5 +1,10 @@
 # Site update log
 
+## site-update-12 (2026-12-12)
+- Combat robot: 5 CAD renders, 3 physical assembly photos, cover photo, weight data, 2 YouTube Shorts
+- Data labels now the same dark color as their values
+- content.js not included (protects your own edits): paste the combat-robot block from COMBAT-ROBOT-PASTE.txt
+
 ## site-update-11 (2026-12-10)
 - Project pages restructured: Overview (one continuous write-up) → Data → Photos → Videos → Documents (PDFs) → Outcomes → Links
 - Removed: tags under the title, "Problem and constraints", Design decision boxes, Results table, Lessons learned
